@@ -928,6 +928,7 @@ Called with `C-u C-u' skips `dotspacemacs/user-config' _and_ preliminary tests."
                       (dotspacemacs//read-editing-style-config
                        dotspacemacs-editing-style))
                 (spacemacs//set-default-font-from-dotfile)
+                (spacemacs//set-title-formats-from-dotfile)
                 (dotspacemacs/call-user-env)
                 (configuration-layer/load)
                 (if (member arg '((4) (16)))
@@ -1135,6 +1136,16 @@ TITLE-FORMAT may contain all of the %-constructs valid for
   %S -- prints `system-name'
   %U -- prints `user-login-name'"
   (format-spec title-format spacemacs--title-format-spec t))
+
+(defun spacemacs//set-title-formats-from-dotfile ()
+  "Set `frame-title-format' and `icon-title-format' from the dotfile.
+
+See `dotspacemacs-frame-title-format' and `dotspacemacs-icon-title-format'."
+  (when dotspacemacs-frame-title-format
+    (setq frame-title-format '((:eval (spacemacs/title-prepare dotspacemacs-frame-title-format))))
+    (if dotspacemacs-icon-title-format
+        (setq icon-title-format '((:eval (spacemacs/title-prepare dotspacemacs-icon-title-format))))
+      (setq icon-title-format frame-title-format))))
 
 
 

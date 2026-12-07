@@ -121,11 +121,7 @@ the final step of executing code in `emacs-startup-hook'.")
   ;; Initialize the configuration layer (layers, packages, etc.).
   (configuration-layer/initialize)
   ;; Set frame and icon title formats if specified.
-  (when dotspacemacs-frame-title-format
-    (setq frame-title-format '((:eval (spacemacs/title-prepare dotspacemacs-frame-title-format))))
-    (if dotspacemacs-icon-title-format
-        (setq icon-title-format '((:eval (spacemacs/title-prepare dotspacemacs-icon-title-format))))
-      (setq icon-title-format frame-title-format)))
+  (spacemacs//set-title-formats-from-dotfile)
   ;; Load the default theme.
   (spacemacs/load-default-theme)
   ;; Set the default font.
